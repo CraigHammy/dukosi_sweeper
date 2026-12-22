@@ -1,6 +1,6 @@
 
 Install GCC via MinGW
-Follow the recommended install did not modify anyt of the install settings
+Follow the recommended install did not modify any of the install settings
 Install Msys2
 install GCC using the command: pacman -S mingw-w64-ucrt-x86_64-gcc
 Added MSYS2 to the PATH environment variable - mine was located at C:\msys64\ucrt64\bin
@@ -44,3 +44,6 @@ Get used flags
 
 
 To provide the player or GUI the information we dont want to give them direct access to the board. Instead we can give a representation of the board with only the public state of the board and tiles
+
+Instead of using Code Runner can add the ability for VSCode to build the file using a task.
+Building the code can then be done by using Ctrl + Shift + B and then can be run from the terminal

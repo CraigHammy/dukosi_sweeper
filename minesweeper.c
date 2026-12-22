@@ -17,7 +17,7 @@ static bool check_valid_pos(int x, int y){
     return x >= 0 && x < GAME_SIZE_X && y >= 0 && y < GAME_SIZE_Y;
 }
 
-// Cleanup at the end of the players turn
+// Cleanup and updates at the end of the players turn
 static MoveResult turn_over(MoveResult r , bool change_made){
 
     last_move_result = r;
@@ -36,6 +36,7 @@ static void check_win_condition(void){
     
     current_game_state = GAME_WON;
 
+    // Place flags on all the mines if the player has won
     for(int i = 0; i < NUMBER_MINES; i++){
 
         int x_pos = mine_position_x[i];
@@ -69,14 +70,11 @@ static TileView get_player_view(int x, int y){
     }
 
     // if the game is still active and the tile has not been revealed we should only show a placed flag or the hidden state
-
     if(board[y][x].flagged){
         return VIEW_FLAG;
     } else{
         return VIEW_HIDDEN;
     }
-
-
 }
 
 /*Game Generation*/
@@ -84,6 +82,7 @@ static TileView get_player_view(int x, int y){
 // Place the mines into the game board and update the tiles around its count
 static void create_field(){
 
+    // iteratre through the number of mines and set mine flag
     for(int i = 0; i < NUMBER_MINES; i++){
 
         int x_pos = mine_position_x[i];
@@ -91,6 +90,8 @@ static void create_field(){
 
         board[y_pos][x_pos].mine = true;
         
+
+        // update the local region to show a mine is present nearby
         for (int dy = -1; dy<= 1; dy++){
 
             for (int dx = -1; dx<= 1; dx++){
@@ -110,6 +111,7 @@ static void create_field(){
 // Reset the game board ready for the next match
 void reset_field(){
 
+    // clear every tile back to its default state
     for (int y = 0; y < GAME_SIZE_Y; y++){
 
         for (int x = 0; x< GAME_SIZE_X; x++){
@@ -122,12 +124,14 @@ void reset_field(){
 
     }
 
+    // clear the overall game state as well
     current_game_state = GAME_ACTIVE;
     last_move_result = MOVE_VALID;
     flags_used = 0;
     tiles_revealed = 0;
     moves = 0;
 
+    // creat the field by placing and updating tile numbers
     create_field();
 }
 
