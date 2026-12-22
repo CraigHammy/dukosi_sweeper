@@ -41,3 +41,6 @@ Store Size
 
 Getter / Setter Methods
 Get used flags
+
+
+To provide the player or GUI the information we dont want to give them direct access to the board. Instead we can give a representation of the board with only the public state of the board and tiles
