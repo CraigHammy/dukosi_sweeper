@@ -1,0 +1,44 @@
+
+Install GCC via MinGW
+Follow the recommended install did not modify anyt of the install settings
+Install Msys2
+install GCC using the command: pacman -S mingw-w64-ucrt-x86_64-gcc
+Added MSYS2 to the PATH environment variable - mine was located at C:\msys64\ucrt64\bin
+Verify it is installed by runing gcc --version from command prompt
+Using VS Code 
+Install C/C++ extension
+Installed Cone Runner
+
+Did a hello world to make sure the new environment is setup correctly
+
+Minesweeper Functions
+
+Initialise Game Field
+Unveil Tile
+Toggle Flag
+Reset Game Field
+
+Checks
+Bounding on Input Position
+Check for fail state
+Check for game win
+
+
+Data
+Store the game state as a 2D array 
+We have a second one for the current game state
+    - Here we can use a char for the size
+    - The maximum a single tile could be is 8 if all mines were round it
+    - A mine can be negative one
+    - A flag coulb be stored as anything larger than 8 
+
+Actually instead we can store in in a single 2d array if we use a struct to store the state of each cell, this would mean one 2d array but all info within it.
+Only the cell or the full matrix would need to be provided in order to play. 
+
+Store Win State
+Store Size
+
+
+Getter / Setter Methods
+Get used flags
+
