@@ -5,20 +5,31 @@
 #define GAME_SIZE_Y   10
 #define NUMBER_MINES 10
 
+#define SAFE_CELLS  ((GAME_SIZE_X * GAME_SIZE_Y) - NUMBER_MINES)
+
 // Fixed Mine Positions 
 static const int mine_position_x[NUMBER_MINES] = {3, 1, 0, 2, 7, 3, 0, 9, 7, 8};
 static const int mine_position_y[NUMBER_MINES] = {2, 1, 5, 1, 4, 5, 1, 2, 9, 5};
 
 /*Types*/
 
+typedef enum{
+
+    GAME_ACTIVE, // is there a game currently in play?
+    GAME_WON, // did the player just win the game?
+    GAME_LOST // did the player just lose the game?
+
+}GameState;
+
+
 typedef struct
 {
-    bool mine; // is the cell a mine?
+    bool mine; // is the tile a mine?
     char adjacent_mines; // how many adjacent mines are there?
     bool revealed; // has the player revealed this square?
     bool flagged; // has the player flagges this square?
 
-}CellState;
+}TileState;
 
 typedef enum{
     MOVE_VALID, // a valid move was performed such as placing a flag or unveiling a square within the defined grid
@@ -28,19 +39,20 @@ typedef enum{
 
 }MoveResult;
 
-/*Game State*/
-
-CellState game_state[GAME_SIZE_Y][GAME_SIZE_X] = {0};
 
 /*Game Generation*/
 
 void create_field();
-void destroy_field();
 void reset_field();
 
 /*Game Actions*/
 
 MoveResult reveal_tile(int x, int y);
 MoveResult toggle_flag(int x, int y);
+
+
+/*Game Checks*/
+
+GameState get_game_state();
 
 #endif

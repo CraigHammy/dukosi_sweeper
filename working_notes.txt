@@ -41,4 +41,3 @@ Store Size
 
 Getter / Setter Methods
 Get used flags
-
