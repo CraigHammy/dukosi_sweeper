@@ -1,0 +1,20 @@
+
+INSTALL INSTRUCTIONS
+
+Install GCC via MinGW
+Follow the recommended install did not modify any of the install settings
+Install MSYS2
+install GCC using the command from the MSYS2 terminal: pacman -S mingw-w64-ucrt-x86_64-gcc
+Added MSYS2 to the PATH environment variable - mine was located at C:\msys64\ucrt64\bin
+Verify it is installed by runing gcc --version from command prompt
+
+RUN INSTRUCTIONS
+VSCODE can build the tests into an .exe file. To Do this:
+Open the folder in VSCode.
+With the test file open Press Ctrl + Shift + B.
+This will create an .exe in the folder.
+Run the .exe from the command line.
+
+OUTPUT
+When the test application is run the terminal should produce a number of text statements saying if a test has passed or failed. 
+If a test fails it will output what check it failed on and what line of code. The last test will fail to show how this output looks.
